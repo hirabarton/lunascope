@@ -2,23 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Moon Phase Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunascope — Moon Phase Viewer</title>
+  <meta name="description" content="A minimalist moon phase viewer. Pick any date and see the Moon's phase, illumination and age." />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:title" content="Lunascope — Moon Phase Viewer" />
+  <meta property="og:description" content="Pick any date and see the Moon's phase, illumination and age." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hirabarton.github.io/lunascope/" />
+  <meta property="og:image" content="https://hirabarton.github.io/lunascope/preview.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="container">
-  <h1>Current Moon Phase</h1>
-  <input type="date" id="datePicker" /> 
-  <div class="moon-container">
-    <div class="moon-box">
-    <svg id="moon" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40" fill="black" />
-      <path id="phase-shape" fill="white" />
-    </svg>
-    <p id="phase-label">Loading...</p>
-  </div>
-</div>
+  <main class="viewer">
+    <header class="masthead">
+      <p class="eyebrow">Lunascope</p>
+      <h1>Moon Phase</h1>
+    </header>
+
+    <div class="moon-stage">
+      <svg id="moon" viewBox="0 0 100 100" role="img" aria-label="Moon phase">
+        <defs>
+          <radialGradient id="moon-light" cx="36%" cy="30%" r="78%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="52%" stop-color="#ece7d8" />
+            <stop offset="100%" stop-color="#b7b1a0" />
+          </radialGradient>
+          <radialGradient id="moon-dark" cx="40%" cy="34%" r="82%">
+            <stop offset="0%" stop-color="#1c1c1c" />
+            <stop offset="100%" stop-color="#070707" />
+          </radialGradient>
+          <clipPath id="lit-clip">
+            <use href="#phase-shape" />
+          </clipPath>
+        </defs>
+
+        <circle cx="50" cy="50" r="40" fill="url(#moon-dark)" />
+        <path id="phase-shape" fill="url(#moon-light)" />
+        <g clip-path="url(#lit-clip)" fill="#6c675a" opacity="0.16">
+          <circle cx="38" cy="39" r="6" />
+          <circle cx="61" cy="56" r="9" />
+          <circle cx="46" cy="67" r="4" />
+          <circle cx="65" cy="31" r="3.5" />
+          <circle cx="33" cy="55" r="3" />
+        </g>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.6" />
+      </svg>
+    </div>
+
+    <section class="readout">
+      <p id="phase-label" class="phase-name" aria-live="polite">Loading…</p>
+      <p class="phase-meta">
+        <span id="illumination">—</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span id="age">—</span>
+      </p>
+    </section>
+
+    <form class="controls" onsubmit="return false;">
+      <label for="datePicker">Choose a date</label>
+      <div class="controls-row">
+        <input type="date" id="datePicker" />
+        <button type="button" id="today-btn">Today</button>
+      </div>
+    </form>
+  </main>
+
   <script src="moon.js"></script>
   <script src="script.js"></script>
 </body>
